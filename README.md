@@ -2,7 +2,7 @@
 
 **A public page that lists packages imitating official Stellar tools, with the evidence for each one.**
 
-[![CI](https://github.com/impostorwatch/web/actions/workflows/ci.yml/badge.svg)](https://github.com/impostorwatch/web/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/impostorwatch/web/actions/workflows/ci.yml/badge.svg)](https://github.com/impostorwatch/web/actions/workflows/ci.yml) [![Malware check](https://github.com/impostorwatch/web/actions/workflows/malware.yml/badge.svg)](https://github.com/impostorwatch/web/actions/workflows/malware.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the site is online at **[impostorwatch.github.io/web](https://impostorwatch.github.io/web/)** with real results, renewed every day. The main project is [impostorwatch/impostorwatch](https://github.com/impostorwatch/impostorwatch).
 
