@@ -2,22 +2,45 @@
 
 **A public page that lists packages imitating official Stellar tools, with the evidence for each one.**
 
-![Status](https://img.shields.io/badge/status-planned-lightgrey.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **Status:** planned. There is no code or data here yet. Work starts when the main tool can run on a schedule and save its results. The main project is [impostorwatch/impostorwatch](https://github.com/impostorwatch/impostorwatch).
+> **Status:** the pages work with saved results. The site is not published anywhere yet. The main project is [impostorwatch/impostorwatch](https://github.com/impostorwatch/impostorwatch).
 
 ## Why this exists
 
 [impostorwatch](https://github.com/impostorwatch/impostorwatch) runs on the command line. A developer who is about to install a package wants a quicker answer: is this the real one?
 
-## What we are building
+## Try it
+
+You need [Node.js](https://nodejs.org) 22.18 or newer. There is nothing to install.
+
+```bash
+git clone https://github.com/impostorwatch/web impostorwatch-web
+cd impostorwatch-web
+npm run build
+```
+
+Open `dist/index.html` in a browser. The results are invented, and every page says so.
+
+### With real results
+
+You also need [Go](https://go.dev/dl/) 1.25 or newer. Start in the folder above this one:
+
+```bash
+git clone https://github.com/impostorwatch/impostorwatch
+(cd impostorwatch && go run ./cmd/impostorwatch scan --json) > results.json
+cd impostorwatch-web
+npm run build -- --results ../results.json --checked-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+```
+
+## The pages
 
 | Page | What it shows |
 |---|---|
 | Official | Official packages, each with a link to its source |
 | Lookalikes | Names found, the verdict, the reasons and the date first seen |
-| Check | Type a package name and read the latest result |
-| Correction | How a package owner can tell us that we are wrong |
+| What the results mean | Each verdict, and how a package owner can correct us |
+| Check (planned) | Type a package name and read the latest result |
 
 ## How it fits together
 
@@ -34,33 +57,39 @@ flowchart LR
 - **The verdict words come from the main tool, unchanged.** The site must not turn "looks similar" into something stronger.
 - **Suspects are not published straight away.** A new, unconfirmed suspect goes to the package site privately first. Publishing at once could also advertise a harmful package.
 - **No links that install a suspect.** The site shows the name as plain text.
+- **A person decides which suspects are named.** Only names in `reviewed.json` are shown. The page says how many others are waiting.
+- **No framework.** A visitor gets plain pages, and a contributor can read the whole program in an hour. Development uses TypeScript and nothing else.
+- **Unknown values stop the build.** If the main tool changes its output, we keep the old page and do not publish a wrong one.
 
-## First version
+## What works and what does not
 
-It is finished when all of these are true:
+| Works | Not yet |
+|---|---|
+| Findings, the official list with search, and an explanation of the results | A published site |
+| Pages that work without JavaScript, with a keyboard, on a phone, and in light and dark | A test with a real screen reader |
+| A warning when the results are more than a few days old | An automatic accessibility check |
+| Text from results is always escaped, and no script from another site can run | More languages |
 
-- [ ] The page is built from the JSON of a sample scan.
-- [ ] Every verdict has a plain explanation beside it.
-- [ ] "Looks similar" clearly says that it is not an accusation.
-- [ ] The page shows when the last scan finished and warns when it is old.
-- [ ] It works on a phone, with a keyboard and with a screen reader.
-
-Planned layout:
+## Project structure
 
 ```text
-src/pages/        official, lookalikes, check, correction
-src/components/   verdict, evidence, scan date
-sample/           saved scan results
+src/pages.ts     what each page says; most work happens here
+src/site.ts      name, menu and links
+src/layout.ts    the frame around every page
+src/html.ts      builds HTML and escapes every value
+src/check.ts     checks the results of the main tool
+src/build.ts     writes the files
+public/          styles and one small script
+sample/          invented results, the same as the main tool's own sample
+test/            rules for every page, and rules for what this site may say
 ```
-
-The planned language is TypeScript. The framework will be chosen in the first design issue.
 
 ## Roadmap
 
 | Stage | Work |
 |---|---|
-| 1 | Lookalike list from a sample scan |
-| 2 | Official list and check page |
+| 1 (done) | Findings and the official list, from saved results |
+| 2 | Publish the real results every day |
 | 3 | History of each name |
 | 4 | More package sites |
 
